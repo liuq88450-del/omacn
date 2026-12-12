@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMA 出海用工 · 同样的预算，干活的人多拿 20%</title>
+<meta name="description" content="技术外包与灵活用工的结算平台。境内公司开 6% 专票，境外发卡秒级到账。用一个计算器算清你能省多少。">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>OMA 出海用工</div>
+    <ul>
+      <li><a href="#scope">适用条件</a></li>
+      <li><a href="#calc">算一算</a></li>
+      <li><a href="#how">怎么做到</a></li>
+      <li><a href="#compare">对比</a></li>
+      <li><a href="#ask">预约测算</a></li>
+    </ul>
+    <a class="btn" href="#calc">免费测算</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">AI 大模型 · 企业消费 · 海外零工</div>
+    <h1>同样的预算，<br>干活的人<em>多拿 15%–30%</em></h1>
+    <p class="lead">技术外包与灵活用工的结算平台。境内开票、境外发卡、秒级到账，一张卡跑完整个链路。出海企业优先，境内公司同样适用。</p>
+    <div class="hero-cta">
+      <a class="btn" href="#calc">算一下你能省多少</a>
+      <a class="btn ghost" href="#how">看看怎么做的</a>
+    </div>
+  </div>
+</header>
+
+<section id="scope" class="grey">
+  <div class="wrap">
+    <div class="sec-tag">适用条件</div>
+    <h2>先对三条，不符合就别浪费时间</h2>
+    <p class="sub">我们不是所有客户都做。这三条是硬门槛，过不了的话，下面那个计算器算出来也没意义。</p>
+    <div class="trust">
+      <div class="t"><div class="n">条件 01</div><h4>有真实业务场景</h4><p>真的在用海外的 AI 坐席或工具，真的有人交付。金额不是门槛，10 万的项目也能做；业务是假的，一分都不做。</p></div>
+      <div class="t"><div class="n">条件 02</div><h4>个人年佣金 30 万以上</h4><p>低于这条线，个税本身就很轻，换过来多拿不到 1 万，折腾不值。</p></div>
+      <div class="t"><div class="n">条件 03</div><h4>按月结算</h4><p>客户按月发薪，我们按月结算。项目制可以单独谈。</p></div>
+      <div class="t"><div class="n">不适合</div><h4>没有真实业务的</h4><p>只为了开票、没有实际交付的，我们不接。这类单子赚不到钱，还会把平台搭进去。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <div class="sec-tag">CALCULATOR</div>
+    <h2>把数字填进去，差距自己会说话</h2>
+    <p class="sub">按项目预算算。左边是现在的做法：平台扣 8 个点，个人再交个税。右边是我们的做法：扣 12 个点，个人不再缴个税。</p>
+
+    <div class="calc">
+      <div class="card">
+        <h3>输入</h3>
+        <label for="budget">企业年预算（万元）</label>
+        <div class="field">
+          <input id="budget" type="number" value="100" min="12" max="2000" step="1">
+          <span>万元</span>
+        </div>
+        <input id="range" type="range" min="12" max="600" step="1" value="100">
+        <p class="hint">拖动或直接输入。个人年佣金约为预算的 89%–93%。</p>
+
+        <div class="bar">
+          <div class="bar-row">
+            <span class="name">传统</span>
+            <div class="track"><div class="fill a" id="barA" style="width:0%"></div></div>
+            <span class="val" id="valA">—</span>
+          </div>
+          <div class="bar-row">
+            <span class="name">OMA</span>
+            <div class="track"><div class="fill b" id="barB" style="width:0%"></div></div>
+            <span class="val" id="valB">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>结果</h3>
+        <div class="result">
+          <div class="big" id="gap">—</div>
+          <div class="cap">干活的人一年多拿到的钱</div>
+        </div>
+        <div class="result">
+          <div class="big" id="pct" style="font-size:26px;color:var(--ink)">—</div>
+          <div class="cap">到手提升幅度</div>
+        </div>
+        <div id="note" class="warn" style="display:none"></div>
+        <a class="btn" href="#ask" style="display:block;text-align:center;margin-top:20px">让顾问复核这个数 →</a>
+        <button class="btn ghost" id="share" style="margin-top:10px;width:100%">复制测算链接，发给客户</button>
+        <p class="hint" id="shareTip" style="text-align:center;display:none">已复制。客户点开就是他自己那个数。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="grey">
+  <div class="wrap">
+    <div class="sec-tag">HOW IT WORKS</div>
+    <h2>四步，一条链</h2>
+    <div class="trust">
+      <div class="t"><div class="n">01</div><h4>境内开票</h4><p>境内主体签约，开 6% 增值税专用发票，企业正常抵扣。</p></div>
+      <div class="t"><div class="n">02</div><h4>境外发卡</h4><p>马来西亚持牌机构发 Mastercard 联名卡，佣金直接进卡。</p></div>
+      <div class="t"><div class="n">03</div><h4>秒级到账</h4><p>覆盖 10+ 国家，下发当天到账，不用等银行电汇。</p></div>
+      <div class="t"><div class="n">04</div><h4>全程留痕</h4><p>用工场景自动记录，生成用工报告，随时可以举证。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <div class="sec-tag">COMPARE</div>
+    <h2>两种做法，差在哪</h2>
+    <p class="sub">以 100 万元年预算为例。</p>
+    <table>
+      <thead>
+        <tr><th>项目</th><th class="num">传统灵活用工</th><th class="num">OMA</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>企业实付</td><td class="num">1,000,000</td><td class="num">1,000,000</td></tr>
+        <tr><td>可抵扣进项（6%）</td><td class="num">56,604</td><td class="num">56,604</td></tr>
+        <tr><td><strong>企业净成本</strong></td><td class="num">943,396</td><td class="num">943,396</td></tr>
+        <tr class="hl"><td>干活的人到手</td><td class="num">773,587</td><td class="num">892,857</td></tr>
+        <tr><td>多拿</td><td class="num">—</td><td class="num" style="color:var(--mint)">+119,270</td></tr>
+      </tbody>
+    </table>
+    <p class="hint" style="margin-top:16px">个人到手按现行个税测算，以年预算 100–250 万区间为主；金额越小差距越小，100 万以下会明显收窄。实际数字因个人情况不同，以测算为准。</p>
+  </div>
+</section>
+
+<section id="ask" class="cta">
+  <div class="wrap">
+    <h2>拿一个月的真实流水，我们出一份对比测算</h2>
+    <p>不收费，48 小时内给你。填三个空就行，我们直接联系你。</p>
+    <form class="askform" action="https://formsubmit.co/liuq88450@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="OMA 站点：测算申请">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://liuq88450-del.github.io/omacn/thanks.html">
+      <div class="row">
+        <input type="text" name="称呼" placeholder="怎么称呼" required>
+        <input type="text" name="公司" placeholder="公司名（可写简称）" required>
+      </div>
+      <div class="row">
+        <input type="text" name="联系方式" placeholder="手机或微信" required>
+        <input type="text" name="年预算" placeholder="大致年预算，如 136 万（选填）">
+      </div>
+      <textarea name="说明" rows="2" placeholder="简单说一句业务：做什么产品、外包给谁（选填）"></textarea>
+      <button type="submit" class="btn">申请免费测算</button>
+      <p class="fallback">或者直接发邮件到 <a href="mailto:liuq88450@gmail.com">liuq88450@gmail.com</a></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 OMA 出海用工</span>
+    <span>本页数字为测算模型，不构成税务或法律意见</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // 综合所得个税：劳务报酬按 80% 计入，减 6 万，七级累进
+  function iit(y){
+    var t = Math.max(0, y*0.8 - 60000);
+    var b = [[36000,.03,0],[144000,.10,2520],[300000,.20,16920],
+             [420000,.25,31920],[660000,.30,52920],[960000,.35,85920],
+             [Infinity,.45,181920]];
+    for (var i=0;i<b.length;i++){ if (t<=b[i][0]) return Math.max(0, t*b[i][1]-b[i][2]); }
+    return 0;
+  }
+  function fmt(n){
+    return n.toLocaleString('zh-CN',{maximumFractionDigits:0});
+  }
+  var budget=document.getElementById('budget'),
+      range=document.getElementById('range'),
+      barA=document.getElementById('barA'), barB=document.getElementById('barB'),
+      valA=document.getElementById('valA'), valB=document.getElementById('valB'),
+      gap=document.getElementById('gap'), pct=document.getElementById('pct'),
+      note=document.getElementById('note');
+
+  function calc(){
+    var P = parseFloat(budget.value)||0;      // 万元 -> 元
+    P = P*10000;
+    if (P<=0){ return; }
+    var gross = P/1.08;                       // 传统：个人佣金毛额
+    var netTrad = gross - iit(gross);         // 传统到手
+    var netOma  = P/1.12;                     // OMA 到手
+    var d = netOma - netTrad;
+    var r = netTrad>0 ? d/netTrad : 0;
+
+    if (Math.abs(d) > 1){
+      gap.textContent = (d>0?'+':'−') + '¥' + fmt(Math.abs(d));
+      gap.style.color = d>0 ? '#12b886' : '#d97706';
+    } else {
+      gap.textContent = '差不多';
+      gap.style.color = '#5a6478';
+    }
+    pct.textContent = (d>0?'+':'') + (r*100).toFixed(1) + '%';
+
+    var max = Math.max(netTrad, netOma) || 1;
+    barA.style.width = (netTrad/max*100).toFixed(1)+'%';
+    barB.style.width = (netOma/max*100).toFixed(1)+'%';
+    valA.textContent = '¥'+fmt(netTrad);
+    valB.textContent = '¥'+fmt(netOma);
+
+    if (gross < 300000){
+      note.style.display='block';
+      note.style.background='#fef2f2'; note.style.borderColor='#fecaca'; note.style.color='#b91c1c';
+      note.textContent='个人年佣金约 ' + (gross/10000).toFixed(1) + ' 万，低于 30 万的门槛。换过来多拿不到 1 万，我们不做这类客户。';
+      gap.style.color='#b91c1c';
+    } else if (d <= 0){
+      note.style.display='block';
+      note.style.background='#fffbf0'; note.style.borderColor='#fde9c0'; note.style.color='#b45309';
+      note.textContent='这个金额下，换方案对他没有好处。我们不会建议他换。';
+    } else if (r < 0.03){
+      note.style.display='block';
+      note.style.background='#fffbf0'; note.style.borderColor='#fde9c0'; note.style.color='#b45309';
+      note.textContent='差额很小，勉强够说服一个人。金额再小就不值得折腾了。';
+    } else {
+      note.style.display='none';
+    }
+  }
+
+  // 分享链接：?p=136 直接带上金额
+  var shareBtn=document.getElementById('share'),
+      shareTip=document.getElementById('shareTip');
+  shareBtn.addEventListener('click', function(){
+    var url = location.origin + location.pathname + '?p=' + encodeURIComponent(budget.value);
+    function done(){ shareTip.style.display='block';
+      setTimeout(function(){ shareTip.style.display='none'; }, 4000); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){ window.prompt('复制这个链接：', url); });
+    } else {
+      window.prompt('复制这个链接：', url);
+    }
+  });
+
+  budget.addEventListener('input', function(){
+    range.value = Math.min(600, Math.max(12, parseFloat(budget.value)||12));
+    calc();
+  });
+  range.addEventListener('input', function(){
+    budget.value = range.value;
+    calc();
+  });
+  var qp = new URLSearchParams(location.search).get('p');
+  if (qp && !isNaN(parseFloat(qp))){
+    var v = Math.min(2000, Math.max(12, parseFloat(qp)));
+    budget.value = v; range.value = Math.min(600, v);
+  }
+  calc();
+})();
+</script>
+</body>
+</html>
