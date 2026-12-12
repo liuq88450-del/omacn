@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://liuq88450-del.github.io/omacn/sitemap.xml
