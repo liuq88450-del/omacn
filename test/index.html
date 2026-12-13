@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30 秒自测：你的情况适不适合｜OMA 出海用工</title>
+<meta name="description" content="选一个身份，填两个数，30 秒看到自己的结果。企业看省多少，渠道看能接多少量。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .pick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  .pick button{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 18px;
+    text-align:left;cursor:pointer;font-family:inherit;transition:.18s;color:var(--ink)}
+  .pick button:hover{border-color:var(--blue);transform:translateY(-2px)}
+  .pick button.on{border-color:var(--blue);box-shadow:0 0 0 3px rgba(76,111,255,.12)}
+  .pick .t{font-size:15px;font-weight:700;margin-bottom:6px}
+  .pick .d{font-size:12.5px;color:var(--grey);line-height:1.6}
+  .panel{display:none;margin-top:30px}
+  .panel.on{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .inp{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:10px;
+       font-size:15px;font-family:inherit;outline:0;background:#fff}
+  .inp:focus{border-color:var(--blue)}
+  .lbl{font-size:12px;color:var(--grey);margin:16px 0 7px}
+  .out{margin-top:24px;padding:22px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+  .out .big{font-size:34px;font-weight:800;color:var(--mint);font-variant-numeric:tabular-nums}
+  .out .cap{font-size:12.5px;color:var(--grey);margin-top:4px}
+  .out .sub2{font-size:13px;color:#2c3548;margin-top:14px}
+  .warn2{font-size:12.5px;color:#b45309;background:#fffbf0;border:1px solid #fde9c0;
+         border-radius:9px;padding:11px 13px;margin-top:14px;line-height:1.6;display:none}
+  @media(max-width:760px){.pick{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><a href="../index.html" style="display:flex;align-items:center;gap:10px"><span class="dot"></span>OMA 出海用工</a></div>
+    <ul></ul>
+    <a class="btn" href="../index.html">回首页</a>
+  </div>
+</nav>
+
+<header style="padding:64px 0 56px">
+  <div class="wrap">
+    <div class="kicker">30 秒自测</div>
+    <h1 style="font-size:40px">先说说<span style="color:#3ad1c4">你是谁</span></h1>
+    <p class="lead">选一个身份，填两个数。结果当场出来，不用留电话也能看。</p>
+  </div>
+</header>
+
+<section style="padding-top:0">
+  <div class="wrap">
+
+    <div class="pick" id="pick">
+      <button data-k="biz">
+        <div class="t">我是企业</div>
+        <div class="d">有技术外包或境外用工支出，想看这笔钱怎么发、能省多少。</div>
+      </button>
+      <button data-k="chan">
+        <div class="t">我是渠道</div>
+        <div class="d">手上有客户，想接这块业务，或者先做推荐。</div>
+      </button>
+      <button data-k="look">
+        <div class="t">先了解一下</div>
+        <div class="d">还没到具体项目，先看看这个事怎么做。</div>
+      </button>
+    </div>
+
+    <!-- 企业 -->
+    <div class="panel" id="p-biz">
+      <div class="row2">
+        <div>
+          <div class="lbl">企业年外包预算（万元）</div>
+          <input class="inp" id="budget" type="number" value="100" min="1" step="1">
+        </div>
+        <div>
+          <div class="lbl">有没有海外主体（影响签约方式）</div>
+          <input class="inp" id="entity" placeholder="有 / 没有，比如：香港公司" >
+        </div>
+      </div>
+      <div class="out">
+        <div class="big" id="gap">—</div>
+        <div class="cap">干活的人一年多拿到的钱</div>
+        <div class="sub2" id="detail">—</div>
+        <div class="warn2" id="warn"></div>
+      </div>
+      <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn" href="../index.html#ask">让顾问按我的数复核一遍</a>
+        <a class="btn ghost" href="../compare/">看三种做法对比</a>
+      </div>
+    </div>
+
+    <!-- 渠道 -->
+    <div class="panel" id="p-chan">
+      <div class="row2">
+        <div>
+          <div class="lbl">你手上客户主要是哪一类</div>
+          <input class="inp" id="ctype" placeholder="比如：跨境电商、技术外包、制造业">
+        </div>
+        <div>
+          <div class="lbl">一个月大概能带几个客户</div>
+          <input class="inp" id="cnum" type="number" min="0" placeholder="比如：2">
+        </div>
+      </div>
+      <div class="row2" style="margin-top:4px">
+        <div>
+          <div class="lbl">有没有能开票的主体</div>
+          <input class="inp" id="cent" placeholder="有 / 没有">
+        </div>
+        <div>
+          <div class="lbl">联系方式（选填，填了我们主动找你）</div>
+          <input class="inp" id="ccontact" placeholder="手机或微信">
+        </div>
+      </div>
+      <div class="out" id="cres" style="display:none">
+        <div class="big" id="cbig" style="font-size:26px">—</div>
+        <div class="cap" id="ccap">—</div>
+      </div>
+      <div style="margin-top:26px">
+        <a class="btn" href="../partner/" id="chanlink">看合作方式（两种位置）</a>
+      </div>
+    </div>
+
+    <!-- 先了解 -->
+    <div class="panel" id="p-look">
+      <div class="out">
+        <div class="sub2" style="margin-top:0;line-height:2">
+          这个生意是三层：<strong>海外平台发卡发薪</strong> → <strong>国内承接主体签约开票</strong> → <strong>客户</strong>。<br>
+          国内客户走中间那层，海外客户可以直接与平台签，少一层。<br>
+          只做真实业务：合同里捆绑 AI 坐席，账号真实开通，用量和交付对得上。
+        </div>
+      </div>
+      <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn" href="../overseas/">海外主体怎么做</a>
+        <a class="btn ghost" href="../compare/">三种做法对比</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 OMA 出海用工</span>
+    <span>本页数字为测算模型，不构成税务或法律意见</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  function iit(y){
+    var t=Math.max(0,y*0.8-60000);
+    var b=[[36000,.03,0],[144000,.10,2520],[300000,.20,16920],[420000,.25,31920],
+           [660000,.30,52920],[960000,.35,85920],[Infinity,.45,181920]];
+    for(var i=0;i<b.length;i++){if(t<=b[i][0])return Math.max(0,t*b[i][1]-b[i][2]);}return 0;
+  }
+  function f(n){return n.toLocaleString('zh-CN',{maximumFractionDigits:0});}
+
+  var pick=document.getElementById('pick');
+  var panels={biz:document.getElementById('p-biz'),chan:document.getElementById('p-chan'),look:document.getElementById('p-look')};
+  pick.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b)return;
+    var k=b.getAttribute('data-k');
+    pick.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+    Object.keys(panels).forEach(function(key){panels[key].classList.toggle('on',key===k);});
+    if(k==='biz')calc();
+  });
+
+  var budget=document.getElementById('budget');
+  function calc(){
+    var P=(parseFloat(budget.value)||0)*10000; if(P<=0)return;
+    var gross=P/1.08, t1=gross-iit(gross), t2=P/1.12, d=t2-t1;
+    var g=document.getElementById('gap'), det=document.getElementById('detail'),
+        w=document.getElementById('warn');
+    g.textContent=(d>0?'+':'−')+'¥'+f(Math.abs(d));
+    g.style.color = d>0 ? '#12b886' : '#d97706';
+    det.textContent='个人到手：现在约 ¥'+f(t1)+'　→　这套约 ¥'+f(t2)+'（个人年佣金约 '+(gross/10000).toFixed(1)+' 万）';
+    if(gross<300000){
+      w.style.display='block';
+      w.textContent='个人年佣金低于 30 万，换过来多拿不到 1 万。这类情况我们不建议切换。';
+      g.style.color='#b91c1c';
+    } else { w.style.display='none'; }
+  }
+  budget.addEventListener('input',calc);
+
+  var cnum=document.getElementById('cnum'), cent=document.getElementById('cent');
+  function ccalc(){
+    var n=parseFloat(cnum.value)||0;
+    var res=document.getElementById('cres'), big=document.getElementById('cbig'), cap=document.getElementById('ccap');
+    if(n<=0){res.style.display='none';return;}
+    res.style.display='block';
+    big.textContent=n+' 个客户 / 月';
+    cap.textContent = (cent.value||'').indexOf('有')>=0
+      ? '有主体：可以自己承接，我们做上游，你负责签约开票。'
+      : '没有主体也没关系：先做推荐，交付由我们承接。';
+  }
+  cnum.addEventListener('input',ccalc);
+  cent.addEventListener('input',ccalc);
+})();
+</script>
+</body>
+</html>
