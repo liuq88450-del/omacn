@@ -105,6 +105,7 @@
     <p>不收费，48 小时内给。你只要说清楚：主体在哪、人在哪、钱从哪出。</p>
     <form class="askform" action="https://formsubmit.co/liuq88450@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="OMA 海外版：咨询">
+      <input type="hidden" name="来源" id="srcField" value="">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" value="https://liuq88450-del.github.io/omacn/thanks.html">
@@ -129,5 +130,22 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  var f = document.getElementById('srcField');
+  if(!f) return;
+  var p = new URLSearchParams(location.search);
+  var src = p.get('from') || p.get('src') || p.get('utm_source');
+  if (src) f.value = src;
+  else f.value = document.referrer ? 'referrer:' + document.referrer.split('/')[2] : '直接访问';
+  // 点计算器也算一次动作：在提交前把来源补进去
+  document.querySelectorAll('form').forEach(function(fm){
+    fm.addEventListener('submit', function(){
+      var i = fm.querySelector('input[name="来源"]');
+      if (i && !i.value) i.value = '未标记';
+    });
+  });
+})();
+</script>
 </body>
 </html>
