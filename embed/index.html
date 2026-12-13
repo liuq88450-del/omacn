@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用工成本计算器 · 嵌入版</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+       padding:16px;background:#fff;color:#0b1220}
+  .box{border:1px solid #e7eaf1;border-radius:14px;padding:18px;max-width:560px;margin:0 auto}
+  h3{font-size:14px;color:#5a6478;font-weight:600;margin-bottom:14px}
+  .field{display:flex;align-items:center;gap:8px;border:1px solid #e7eaf1;border-radius:9px;padding:10px 12px}
+  .field input{border:0;outline:0;font-size:19px;font-weight:700;width:100%;font-family:inherit}
+  .field span{color:#8d96a8;font-size:13px;white-space:nowrap}
+  input[type=range]{width:100%;margin-top:12px;accent-color:#4c6fff}
+  .rows{margin-top:16px}
+  .r{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:12.5px}
+  .r .n{width:40px;color:#5a6478;flex:none}
+  .t{flex:1;height:20px;background:#f7f8fc;border-radius:5px;overflow:hidden}
+  .f{height:100%;border-radius:5px;transition:width .4s}
+  .f.a{background:#c7cddb}.f.b{background:linear-gradient(90deg,#12b886,#0ea877)}
+  .r .v{width:82px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+  .gap{margin-top:14px;padding-top:14px;border-top:1px solid #e7eaf1}
+  .gap b{font-size:26px;color:#12b886;font-variant-numeric:tabular-nums}
+  .gap p{font-size:12px;color:#5a6478;margin-top:4px}
+  .note{font-size:11.5px;color:#b45309;background:#fffbf0;border:1px solid #fde9c0;
+        border-radius:9px;padding:9px 11px;margin-top:12px;line-height:1.6;display:none}
+  .ft{margin-top:12px;font-size:11px;color:#8d96a8;text-align:center}
+  .ft a{color:#8d96a8}
+</style>
+</head>
+<body>
+<div class="box">
+  <h3>企业年预算（万元）</h3>
+  <div class="field">
+    <input id="b" type="number" value="100" min="12" max="2000" step="1">
+    <span>万元</span>
+  </div>
+  <input id="r" type="range" min="12" max="600" step="1" value="100">
+  <div class="rows">
+    <div class="r"><span class="n">传统</span><div class="t"><div class="f a" id="ba"></div></div><span class="v" id="va">—</span></div>
+    <div class="r"><span class="n">OMA</span><div class="t"><div class="f b" id="bb"></div></div><span class="v" id="vb">—</span></div>
+  </div>
+  <div class="gap"><b id="g">—</b><p>干活的人一年多拿到的钱</p></div>
+  <div class="note" id="n"></div>
+  <div class="ft">数据为测算模型，不构成税务或法律意见 · <a href="https://liuq88450-del.github.io/omacn/" target="_blank">OMA 出海用工</a></div>
+</div>
+<script>
+(function(){
+  function iit(y){var t=Math.max(0,y*0.8-60000);
+    var b=[[36000,.03,0],[144000,.10,2520],[300000,.20,16920],[420000,.25,31920],
+           [660000,.30,52920],[960000,.35,85920],[Infinity,.45,181920]];
+    for(var i=0;i<b.length;i++){if(t<=b[i][0])return Math.max(0,t*b[i][1]-b[i][2]);}return 0;}
+  function f(n){return n.toLocaleString('zh-CN',{maximumFractionDigits:0});}
+  var b=document.getElementById('b'),r=document.getElementById('r'),
+      ba=document.getElementById('ba'),bb=document.getElementById('bb'),
+      va=document.getElementById('va'),vb=document.getElementById('vb'),
+      g=document.getElementById('g'),n=document.getElementById('n');
+  function go(){
+    var P=(parseFloat(b.value)||0)*10000; if(P<=0)return;
+    var gross=P/1.08, t1=gross-iit(gross), t2=P/1.12, d=t2-t1;
+    var max=Math.max(t1,t2)||1;
+    ba.style.width=(t1/max*100)+'%'; bb.style.width=(t2/max*100)+'%';
+    va.textContent='¥'+f(t1); vb.textContent='¥'+f(t2);
+    if(gross<300000){g.textContent=''+f(Math.abs(d));g.style.color='#b91c1c';
+      n.style.display='block';n.textContent='个人年佣金约'+(gross/10000).toFixed(1)+'万，低于30万门槛，换过来多拿不到1万。';}
+    else{g.textContent=(d>0?'+':'−')+'¥'+f(Math.abs(d));g.style.color=d>0?'#12b886':'#d97706';
+      n.style.display='none';}
+  }
+  b.addEventListener('input',function(){r.value=Math.min(600,Math.max(12,parseFloat(b.value)||12));go();});
+  r.addEventListener('input',function(){b.value=r.value;go();});
+  go();
+})();
+</script>
+</body>
+</html>
