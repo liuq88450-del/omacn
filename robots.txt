@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /partner/
 
-Sitemap: https://liuq88450-del.github.io/omacn/sitemap.xml
+Sitemap: https://omacn.com/sitemap.xml
