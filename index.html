@@ -107,6 +107,12 @@
         </div>
         <input id="range" type="range" min="12" max="600" step="1" value="100">
         <p class="hint">拖动或直接输入。个人年佣金约为预算的 89%–93%。</p>
+        <label for="curNet" style="margin-top:16px;display:block;font-size:13px;color:var(--grey)">你现在给这个人的年实际到手（万元，选填）</label>
+        <div class="field">
+          <input id="curNet" type="number" min="0" step="0.1" placeholder="例如 70">
+          <span>万元</span>
+        </div>
+        <p class="hint">填了就用你的真实数做对比；不填就按“平台 8% 服务费 + 劳务报酬个税”估算。</p>
 
         <div class="bar">
           <div class="bar-row">
@@ -265,7 +271,7 @@
       range=document.getElementById('range'),
       barA=document.getElementById('barA'), barB=document.getElementById('barB'),
       valA=document.getElementById('valA'), valB=document.getElementById('valB'),
-      gap=document.getElementById('gap'), pct=document.getElementById('pct'),
+      gap=document.getElementById('gap'), pct=document.getElementById('pct'), curNet=document.getElementById('curNet'),
       note=document.getElementById('note');
 
   function calc(){
@@ -273,7 +279,8 @@
     P = P*10000;
     if (P<=0){ return; }
     var gross = P/1.08;                       // 传统：个人佣金毛额
-    var netTrad = gross - iit(gross);         // 传统到手
+    var cur = parseFloat(curNet.value||'')*10000;
+    var netTrad = cur>0 ? cur : (gross - iit(gross));  // 有真实到手就用真实数
     var netOma  = P/1.12;                     // OMA 到手
     var d = netOma - netTrad;
     var r = netTrad>0 ? d/netTrad : 0;
@@ -325,6 +332,7 @@
     }
   });
 
+  curNet.addEventListener('input', calc);
   budget.addEventListener('input', function(){
     range.value = Math.min(600, Math.max(12, parseFloat(budget.value)||12));
     calc();
