@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>对外支付备案自测｜给海外付款要不要备案、增值税怎么代扣 | OMA 出海用工</title>
+<meta name="description" content="给海外公司或个人付款前先自测：单笔 5 万美元门槛要不要做对外支付税务备案、增值税怎么代扣代缴、要准备哪些材料、流程按什么顺序走。">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .inp{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;outline:0;background:#fff;box-sizing:border-box}
+  .inp:focus{border-color:var(--blue)}
+  .lbl{font-size:12px;color:var(--grey);margin:16px 0 7px}
+  .out{margin-top:24px;padding:22px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+  .out .big{font-size:30px;font-weight:800;color:var(--mint);font-variant-numeric:tabular-nums}
+  .out .cap{font-size:12.5px;color:var(--grey);margin-top:4px}
+  .out ul{margin:10px 0 0;padding-left:20px;font-size:13.5px;line-height:1.9;color:#2c3548}
+  .warn2{font-size:12.5px;color:#b45309;background:#fffbf0;border:1px solid #fde9c0;border-radius:9px;padding:11px 13px;margin-top:14px;line-height:1.7}
+  .radio{display:flex;gap:10px;flex-wrap:wrap}
+  .radio label{padding:8px 14px;border:1px solid var(--line);border-radius:10px;font-size:13px;cursor:pointer;background:#fff}
+  .radio input{margin-right:6px}
+  @media(max-width:760px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <div class="brand"><a href="../index.html" style="display:flex;align-items:center;gap:10px"><span class="dot"></span>OMA 出海用工</a></div>
+    <ul><li><a href="../index.html">首页</a></li><li><a href="../guides/20-questions.html">20 问</a></li></ul>
+    <a class="btn" href="../index.html#ask">预约测算</a>
+  </div>
+</nav>
+
+<header style="padding:64px 0 48px">
+  <div class="wrap">
+    <div class="kicker">对外支付 · 自测工具</div>
+    <h1 style="font-size:40px">给海外付款前，<br>先看清<span style="color:#3ad1c4">要不要备案</span></h1>
+    <p class="lead">填付款金额，1 分钟看清：要不要做对外支付税务备案、增值税代扣代缴怎么估、材料与流程按什么顺序走。结果不用留电话。</p>
+  </div>
+</header>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="row2">
+      <div>
+        <div class="lbl">单笔付款金额（折美元，等值）</div>
+        <input class="inp" id="amt" type="number" min="0" step="0.01" placeholder="例如 80000" value="80000">
+      </div>
+      <div>
+        <div class="lbl">这笔付款对应的服务</div>
+        <select class="inp" id="kind">
+          <option value="service">技术服务 / 外包服务（6%）</option>
+          <option value="other">其他服务（按合同确认）</option>
+        </select>
+      </div>
+    </div>
+    <div class="lbl">这笔钱是不是同一份合同分次付？</div>
+    <div class="radio" id="split">
+      <label><input type="radio" name="split" value="no" checked>不是，单笔一次</label>
+      <label><input type="radio" name="split" value="yes">是，同一合同分次付款</label>
+      <label><input type="radio" name="split" value="first">是，这次首次超过 5 万美元</label>
+    </div>
+    <div class="lbl">合同信息是否已在电子税务局「跨境交易合同信息管理」采集？</div>
+    <div class="radio" id="contract">
+      <label><input type="radio" name="contract" value="yes" checked>已采集</label>
+      <label><input type="radio" name="contract" value="no">还没采集</label>
+    </div>
+
+    <div class="out" id="out" style="display:none">
+      <div class="big" id="main"></div>
+      <div class="cap" id="sub"></div>
+      <div id="steps"></div>
+      <ul id="mats"></ul>
+    </div>
+    <div class="warn2">本工具只按「单笔等值 5 万美元」「同一合同分次付款首次超过时办一次」等一般规则做提示，不构成税务/法律意见。具体以主管税务机关、银行和你的实际合同为准；政策依据：2013 年第 40 号公告、2021 年第 19 号补充公告。</div>
+  </div>
+</section>
+
+<script>
+function $(id){return document.getElementById(id)}
+function val(name){const e=document.querySelector('input[name="'+name+'"]:checked');return e?e.value:''}
+function calc(){
+  const amt=parseFloat($('amt').value)||0;
+  const kind=$('kind').value, split=val('split'), contract=val('contract');
+  const need = amt>50000 ? true : (split==='first' && amt>50000);
+  const tax = kind==='service' ? amt*0.06 : null;
+  $('main').textContent = amt<=0 ? '请填写金额' : (need ? '需要办理对外支付税务备案' : '单笔不超过 5 万美元，通常无需备案');
+  $('sub').textContent = amt>0 ? ('单笔等值 '+amt.toLocaleString()+' 美元'+(need?'（超过等值 5 万美元）':'（未超过）')) : '';
+  let st='<div class="lbl" style="margin-top:18px">办理顺序（客户侧）</div><ul>';
+  if(contract==='no') st+='<li>① 电子税务局 →「跨境交易合同信息管理」→ 新增/采集合同，记下合同编号</li>';
+  st+='<li>② 收到 Invoice 后核对合同、收款人信息</li>';
+  if(need) st+='<li>③ 电子税务局 →「服务贸易等项目对外支付税务备案」→ 新增备案，上传合同/凭证，保存备案表编号与验证码</li>';
+  else st+='<li>③ 通常无需备案；同一合同分次付款时，首次单笔超过 5 万美元再办一次备案</li>';
+  st+='<li>④ 银行企业网银 → 国际业务 → 汇出汇款（单笔经办），按合同/Invoice/收款资料填写</li>';
+  st+='<li>⑤ 电子税务局 → 代扣代缴申报 → 选择合同，按期申报应扣缴增值税</li></ul>';
+  $('steps').innerHTML=st;
+  $('mats').innerHTML = '<li>合同（外文资料附中文译本）</li><li>Invoice 发票</li><li>收款人资料（名称、账号、开户行）</li>'
+    + (need?'<li>对外支付税务备案表编号/验证码</li>':'') + '<li>加盖公章的相关交易凭证</li>';
+  $('out').style.display='block';
+}
+['amt','kind'].forEach(id=>$(id).addEventListener('input',calc));
+document.querySelectorAll('input[name]').forEach(e=>e.addEventListener('change',calc));
+calc();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1100233c432c495fb0ffae9e9f02e386"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
