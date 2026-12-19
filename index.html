@@ -92,61 +92,7 @@
   </div>
 </section>
 
-<section id="calc">
-  <div class="wrap">
-    <div class="sec-tag">CALCULATOR</div>
-    <h2>示例：境内个人情景下的到手对比（假设）</h2>
-    <p class="sub">以下只是境内个人接单的算例；境外个人本来不缴中国个税，不适用这个对比。你的实际方案以顾问测算为准。</p>
-
-    <div class="calc">
-      <div class="card">
-        <h3>输入</h3>
-        <label for="budget">企业年预算（万元）</label>
-        <div class="field">
-          <input id="budget" type="number" value="100" min="12" max="2000" step="1">
-          <span>万元</span>
-        </div>
-        <input id="range" type="range" min="12" max="600" step="1" value="100">
-        <p class="hint">拖动或直接输入。个人年佣金约为预算的 89%–93%。</p>
-        <label for="curNet" style="margin-top:16px;display:block;font-size:13px;color:var(--grey)">你现在给这个人的年实际到手（万元，选填）</label>
-        <div class="field">
-          <input id="curNet" type="number" min="0" step="0.1" placeholder="例如 70">
-          <span>万元</span>
-        </div>
-        <p class="hint">填了就用你的真实数做对比；不填就按“平台 8% 服务费 + 劳务报酬个税”估算。</p>
-
-        <div class="bar">
-          <div class="bar-row">
-            <span class="name">传统</span>
-            <div class="track"><div class="fill a" id="barA" style="width:0%"></div></div>
-            <span class="val" id="valA">—</span>
-          </div>
-          <div class="bar-row">
-            <span class="name">OMA</span>
-            <div class="track"><div class="fill b" id="barB" style="width:0%"></div></div>
-            <span class="val" id="valB">—</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>结果</h3>
-        <div class="result">
-          <div class="big" id="gap">—</div>
-          <div class="cap">示例：境内个人到手差额</div>
-        </div>
-        <div class="result">
-          <div class="big" id="pct" style="font-size:26px;color:var(--ink)">—</div>
-          <div class="cap">示例：提升幅度（仅境内个人）</div>
-        </div>
-        <div id="note" class="warn" style="display:none"></div>
-        <a class="btn" href="#ask" style="display:block;text-align:center;margin-top:20px">让顾问复核这个数 →</a>
-        <button class="btn ghost" id="share" style="margin-top:10px;width:100%">复制测算链接，发给客户</button>
-        <p class="hint" id="shareTip" style="text-align:center;display:none">已复制。客户点开就是他自己那个数。</p>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="calc"><div class="wrap"><p style="color:#5a6478;font-size:14px">计算器口径未核，已停用；如需按你公司情况测算，请<a href="#ask">填表预约</a>。</p></div></section>
 
 <section id="how" class="grey">
   <div class="wrap">
