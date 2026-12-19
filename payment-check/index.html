@@ -72,7 +72,7 @@
       <div id="steps"></div>
       <ul id="mats"></ul>
     </div>
-    <div class="warn2">上游口径（2026-12-18）：代扣代缴增值税申报由客户/渠道自行在电子税务局办理，OMA 开票后可抵扣；OMA 不提供电子税务局接口、也不代办。<br>本工具只按「单笔等值 5 万美元」「同一合同分次付款首次超过时办一次」等一般规则做提示，不构成税务/法律意见。具体以主管税务机关、银行和你的实际合同为准；政策依据：2013 年第 40 号公告、2021 年第 19 号补充公告。</div>
+    <div class="warn2">上游口径（2026-12-18）：代扣代缴增值税申报由客户/渠道自行在电子税务局办理，OMA 开票后可抵扣；OMA 不提供电子税务局接口、也不代办。<br>本工具只按「单笔等值超过 5 万美元」等一般规则做提示（部分情形可免备案，以主管税务机关/银行为准），不构成税务/法律意见。具体以主管税务机关、银行和你的实际合同为准；政策依据：2013 年第 40 号公告、2021 年第 19 号补充公告。</div>
   </div>
 </section>
 
@@ -82,15 +82,15 @@ function val(name){const e=document.querySelector('input[name="'+name+'"]:checke
 function calc(){
   const amt=parseFloat($('amt').value)||0;
   const kind=$('kind').value, split=val('split'), contract=val('contract');
-  const need = amt>50000 ? true : (split==='first' && amt>50000);
+  const need = amt>50000;
   const tax = kind==='service' ? amt*0.06 : null;
-  $('main').textContent = amt<=0 ? '请填写金额' : (need ? '需要办理对外支付税务备案' : '单笔不超过 5 万美元，通常无需备案');
+  $('main').textContent = amt<=0 ? '请填写金额' : (amt<=0 ? '请填写金额' : (need ? '通常需要办理对外支付税务备案' : '单笔不超过 5 万美元，通常无需备案'));
   $('sub').textContent = amt>0 ? ('单笔等值 '+amt.toLocaleString()+' 美元'+(need?'（超过等值 5 万美元）':'（未超过）')) : '';
   let st='<div class="lbl" style="margin-top:18px">办理顺序（客户侧）</div><ul>';
   if(contract==='no') st+='<li>① 电子税务局 →「跨境交易合同信息管理」→ 新增/采集合同，记下合同编号</li>';
   st+='<li>② 收到 Invoice 后核对合同、收款人信息</li>';
-  if(need) st+='<li>③ 电子税务局 →「服务贸易等项目对外支付税务备案」→ 新增备案，上传合同/凭证，保存备案表编号与验证码</li>';
-  else st+='<li>③ 通常无需备案；同一合同分次付款时，首次单笔超过 5 万美元再办一次备案</li>';
+  if(need) st+='<li>③ 电子税务局 →「服务贸易等项目对外支付税务备案」→ 新增备案，上传合同/凭证，保存备案表编号与验证码（属于公告列明项目且不属于免备案情形时才需要；部分情形可免，以主管税务机关/银行为准）</li>';
+  else st+='<li>③ 单笔不超过 5 万美元通常无需备案；同一合同多次对外支付，在首次付汇前备案一次（以主管税务机关/银行确认为准）</li>';
   st+='<li>④ 银行企业网银 → 国际业务 → 汇出汇款（单笔经办），按合同/Invoice/收款资料填写</li>';
   st+='<li>⑤ 电子税务局 → 代扣代缴申报 → 选择合同，按期申报应扣缴增值税</li></ul>';
   $('steps').innerHTML=st;
