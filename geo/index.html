@@ -206,5 +206,30 @@
 </footer>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1100233c432c495fb0ffae9e9f02e386"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+(function(){
+  var form=document.querySelector('#geo-form form');
+  if(!form) return;
+  var btn=form.querySelector('button[type="submit"]');
+  var busy=false;
+  form.addEventListener('submit', function(e){
+    var hp=form.querySelector('input[name="_honey"]');
+    if(hp && hp.value.trim()!==''){ e.preventDefault(); return; }
+    if(busy){ e.preventDefault(); return; }
+    e.preventDefault();
+    busy=true;
+    if(btn){ btn.disabled=true; btn.textContent='正在提交…'; }
+    var fd=new FormData(form);
+    try {
+      if(window.fetch){
+        fetch(form.action, {method:'POST', body:fd, mode:'no-cors', keepalive:true}).catch(function(){});
+      } else if(navigator.sendBeacon){
+        navigator.sendBeacon(form.action, fd);
+      }
+    } catch (err) {}
+    setTimeout(function(){ window.location.href='/geo/thanks.html'; }, 1200);
+  });
+})();
+</script>
 </body>
 </html>
