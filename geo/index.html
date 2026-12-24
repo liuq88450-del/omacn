@@ -221,13 +221,12 @@
     if(btn){ btn.disabled=true; btn.textContent='正在提交…'; }
     var fd=new FormData(form);
     try {
-      if(window.fetch){
+      var beaconOk = (navigator.sendBeacon && navigator.sendBeacon(form.action, fd));
+      if(!beaconOk && window.fetch){
         fetch(form.action, {method:'POST', body:fd, mode:'no-cors', keepalive:true}).catch(function(){});
-      } else if(navigator.sendBeacon){
-        navigator.sendBeacon(form.action, fd);
       }
     } catch (err) {}
-    setTimeout(function(){ window.location.href='/geo/thanks.html'; }, 1200);
+    setTimeout(function(){ window.location.href='/geo/thanks.html'; }, 1500);
   });
 })();
 </script>
