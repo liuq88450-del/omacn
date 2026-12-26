@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef5ef">
+<title>菜安测 · 一把菜 · 一张试纸 · 自己先测一测</title>
+<meta name="description" content="菜安测：家庭食品自测记录工具。自己买试纸，按说明书比色，记下这一次的自测结果。仅做自测记录，不是检验检测报告。">
+<style>
+:root{
+  --bg:#eef4ee; --paper:#ffffff; --ink:#153226; --muted:#5d7265; --line:#d7e4da;
+  --green:#23694c; --green-dark:#123f30; --mint:#e7f3ec; --mint2:#f4faf6;
+  --amber:#8b5a12; --amber-bg:#fff4dc; --amber-line:#f0d7a2;
+  --gray:#58656f; --gray-bg:#edf1f4; --gray-line:#cfd8df;
+  --red:#9d4432; --red-bg:#fdf1ee; --red-line:#efc8bd;
+  --r:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.58}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+a{color:var(--green)}
+.view{max-width:480px;margin:0 auto;padding:14px 16px calc(96px + env(safe-area-inset-bottom));min-height:100vh}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+s{text-decoration:none}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:24px 22px 26px;background:radial-gradient(circle at 88% 8%,rgba(255,255,255,.14) 0 12%,transparent 13%),linear-gradient(155deg,#2a7a58 0%,#16513c 52%,#0c3325 100%);color:#fff;box-shadow:0 10px 28px rgba(15,65,46,.18)}
+.hero:after{content:"";position:absolute;width:150px;height:150px;right:-48px;bottom:-58px;border-radius:50%;background:rgba(162,230,192,.12)}
+.hero-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.hero-kicker{font-size:12px;letter-spacing:.13em;font-weight:700;color:#b7efd2}
+.hero-pill{font-size:11.5px;padding:3px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);font-weight:600}
+.hero h1{font-size:46px;line-height:1.06;letter-spacing:-.02em;font-weight:800}
+.tagline{margin-top:6px;font-size:18px;font-weight:600;color:#d5f1de}
+.hero-copy{margin-top:14px;font-size:13.5px;line-height:1.6;color:#c1dfce;max-width:360px}
+.stepsline{display:flex;gap:8px;margin:14px 0 2px}
+.stepsline>div{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px 8px 7px;min-width:0}
+.stepsline b{display:block;font-size:11px;color:#9fe0b9;letter-spacing:.05em}
+.stepsline span{font-size:12.5px;white-space:nowrap}
+.home-sec{margin-top:24px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 10px}
+.sec-head h2{font-size:23px;letter-spacing:-.01em}
+.sec-head span{font-size:12px;color:var(--muted)}
+.project{display:block;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:15px 16px 14px;margin:0 0 11px;box-shadow:0 2px 0 rgba(20,63,45,.03);transition:transform .12s ease,border-color .12s ease}
+.project:active{transform:scale(.992);border-color:#9fcab0}
+.project .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.ptag{font-size:11px;font-weight:700;letter-spacing:.07em;color:var(--green);background:var(--mint);padding:2px 8px;border-radius:99px}
+.parrow{color:#7a9585;font-size:22px;line-height:1}
+.project h3{font-size:21px;line-height:1.3;margin:0 0 7px}
+.can,.cannot{font-size:13.5px;line-height:1.58;display:flex;gap:7px}
+.can{margin-bottom:3px}
+.can b{color:var(--green);flex:none}
+.cannot b{color:#786565;flex:none}
+.cannot{color:#6d6060}
+.fine{font-size:12px;line-height:1.6;color:var(--muted);margin:11px 2px 0}
+.home-note{margin-top:18px;background:var(--mint2);border:1px solid var(--line);border-radius:16px;padding:13px 14px;font-size:13px;color:#456353;line-height:1.65}
+.home-note b{color:var(--ink)}
+.shop-note{margin-top:10px;font-size:12px;color:var(--muted);text-align:center}
+
+.pagehead{padding:6px 2px 2px;margin-bottom:14px}
+.ep{font-size:12px;letter-spacing:.12em;font-weight:800;color:var(--green);margin-bottom:4px}
+.pagehead h2{font-size:29px;line-height:1.2;letter-spacing:-.01em}
+.pagehead p{margin-top:6px;font-size:13.5px;color:var(--muted);line-height:1.6}
+.backlink{display:inline-block;border:0;background:none;padding:5px 0;color:var(--green);font-size:13px;font-weight:600;margin-bottom:8px}
+.stepbox{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px 16px;box-shadow:0 8px 20px rgba(17,66,47,.05)}
+.step-num{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.08em;font-weight:800;color:var(--green);text-transform:uppercase;margin-bottom:6px}
+.step-num:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
+.stepbox h3{font-size:23px;line-height:1.3;letter-spacing:-.01em;margin-bottom:8px}
+.sub{font-size:14px;color:var(--muted);line-height:1.6}
+.callout{margin:14px 0;border-radius:14px;padding:11px 12px;font-size:13px;line-height:1.6}
+.callout.warn{background:var(--amber-bg);border:1px solid var(--amber-line);color:#67450f}
+.callout.info{background:var(--mint2);border:1px solid var(--line);color:#426351}
+.instr{margin:12px 0 16px;counter-reset:ins}
+.instr li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed #dce7df;font-size:14.5px;line-height:1.55}
+.instr li:last-child{border-bottom:0}
+.instr .n{width:22px;height:22px;flex:none;border-radius:50%;background:var(--mint);color:var(--green);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:99px;padding:12px 18px;font-weight:700;font-size:15px;text-decoration:none;line-height:1.25}
+.btn.primary{background:var(--green);color:#fff;box-shadow:0 4px 12px rgba(35,105,76,.2)}
+.btn.primary:active{background:#185238}
+.btn.ghost{background:#f4f9f6;color:var(--green);border:1px solid #bdd8c8}
+.btn.full{width:100%}
+.btn.small{padding:9px 14px;font-size:13.5px}
+.btn.danger{background:#fff5f1;color:var(--red);border:1px solid var(--red-line)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btnrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.textbtn{border:0;background:none;color:var(--green);font-size:13px;font-weight:600;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+textarea,input[type=text],input[type=date],input[type=tel],select{width:100%;border:1px solid #c9dacf;border-radius:12px;background:#fbfdfb;padding:11px 12px;min-height:46px;outline:0}
+input:focus,select:focus,textarea:focus{border-color:#6da889;box-shadow:0 0 0 3px rgba(70,145,106,.14)}
+label.fld{display:block;margin:12px 0 0}
+label.fld .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:700;color:#345646;margin-bottom:4px}
+label.fld .req{font-size:11px;color:var(--amber);font-weight:600}
+.hint{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:4px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field-row label.fld{margin-top:12px}
+.photo-card{margin-top:14px;background:#f8fbf9;border:1px dashed #b9d4c3;border-radius:16px;padding:12px}
+.photo-drop{display:block;text-align:center;padding:14px 8px;border-radius:12px;background:var(--mint2);cursor:pointer}
+.photo-drop b{display:block;font-size:15px;color:var(--green)}
+.photo-drop span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.photo-drop .cam{font-size:24px;display:block;line-height:1.1;margin-bottom:3px}
+.photo-preview{margin:10px 0 0;position:relative}
+.photo-preview img{display:block;width:100%;max-height:220px;object-fit:contain;border-radius:11px;background:#fff;border:1px solid var(--line)}
+.photo-preview .rm{position:absolute;right:7px;top:7px;border:0;border-radius:99px;background:rgba(18,52,39,.76);color:#fff;font-size:12px;padding:5px 10px}
+.photo-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.auto-out{margin-top:7px;font-size:12.5px;line-height:1.5;color:#4d6557;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.level-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:18px 0 6px}
+.level-head strong{font-size:14px}
+.level-head span{font-size:11.5px;color:var(--muted)}
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.level{border:1.5px solid #cedcd2;border-radius:11px;background:#fff;padding:4px 3px 5px;text-align:center;font-size:12px;line-height:1.3}
+.level .sw{display:block;height:22px;border-radius:7px;margin-bottom:3px;border:1px solid rgba(0,0,0,.08)}
+.level b{display:block;font-size:14px}
+.level span{font-size:10px;color:var(--muted);display:block;overflow:hidden;white-space:nowrap}
+.level.sel{border-color:var(--green);box-shadow:0 0 0 2px rgba(35,105,76,.16);background:var(--mint2)}
+.levels-note{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.judgebox{border:0;margin:16px 0 0;padding:0;min-width:0}
+.judgebox legend{font-size:14px;font-weight:800;color:var(--ink);padding:0;margin-bottom:5px;line-height:1.4}
+.judges{display:grid;gap:7px}
+.judge{border:1.5px solid #cedcd2;border-radius:12px;background:#fff;padding:10px 12px;text-align:left;font-size:14px;font-weight:700;color:var(--ink);line-height:1.4}
+.judge.sel{border-color:var(--green);box-shadow:0 0 0 2px rgba(35,105,76,.16);background:var(--mint2)}
+.judge-note{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:6px}
+.form-error{background:var(--red-bg);border:1px solid var(--red-line);color:var(--red);border-radius:10px;padding:8px 10px;font-size:12.5px;margin-top:10px}
+.result{padding:20px 16px 17px;border-radius:22px;border:1px solid var(--line);background:var(--paper)}
+.result.green{background:linear-gradient(160deg,#f1fbf5,#fff);border-color:#b8dfc8}
+.result.yellow{background:linear-gradient(160deg,#fff8e8,#fff);border-color:#efd59c}
+.result.gray{background:linear-gradient(160deg,#f3f6f8,#fff);border-color:#cfd8de}
+.result .rlabel{font-size:12px;letter-spacing:.08em;font-weight:800;color:var(--muted)}
+.result h2{font-size:32px;line-height:1.2;letter-spacing:-.01em;margin:2px 0 6px}
+.result.green h2{color:#176044}
+.result.yellow h2{color:#83530a}
+.result.gray h2{color:#52606b}
+.result p{font-size:14.5px;line-height:1.65;color:#3c5246}
+.result.green p{color:#35634e}
+.result.yellow p{color:#68501f}
+.result.gray p{color:#52616c}
+.result .stamp{display:inline-block;margin-top:12px;font-size:11.5px;color:var(--muted);border:1px solid var(--line);background:rgba(255,255,255,.6);border-radius:99px;padding:3px 10px}
+.resmeta{margin:13px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:7px 14px}
+.resmeta div{font-size:12px;color:var(--muted);border-top:1px solid rgba(120,150,135,.2);padding-top:6px}
+.resmeta dt{font-size:10.5px;letter-spacing:.05em}
+.resmeta dd{font-size:13px;color:var(--ink);font-weight:600;word-break:break-word}
+.legal{margin:16px 0 0;padding:10px 12px;background:var(--gray-bg);border:1px solid var(--gray-line);border-radius:11px;font-size:12.5px;line-height:1.6;color:#42525e;font-weight:600}
+.disclaimer{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:10px}
+.small-meta{font-size:11.5px;color:var(--muted);margin-top:7px}
+.leads-note{background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:14px;padding:11px 13px;font-size:13px;color:#664410;line-height:1.6;margin-bottom:12px}
+.leads-count{font-size:12.5px;color:var(--muted);margin:4px 2px 9px}
+.lead-card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:12px 13px;margin-bottom:9px}
+.lead-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:3px}
+.lead-top time{font-size:12px;color:var(--muted)}
+.lead-result{font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:99px}
+.lead-result.green{background:#e4f5eb;color:#116344}
+.lead-result.yellow{background:#fff0cf;color:#82520a}
+.lead-result.gray{background:#e9eef1;color:#4f5c66}
+.lead-main{font-size:15px;font-weight:700;color:var(--ink)}
+.lead-sub{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.5}
+.lead-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.lead-actions button{border:0;background:none;color:var(--green);font-size:12px;font-weight:600;padding:3px 0;text-decoration:underline;text-underline-offset:2px}
+.empty{background:var(--mint2);border:1px solid var(--line);border-radius:16px;padding:18px 14px;text-align:center;color:#456353;font-size:14px}
+.empty b{display:block;font-size:17px;color:var(--ink);margin-bottom:3px}
+.danger-link{border:0;background:none;color:#7a4d43;font-size:12px;text-decoration:underline;padding:5px 0;margin-top:4px}
+.send-steps{margin:14px 0 5px}
+.send-steps li{display:flex;gap:11px;background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:13px 13px;margin-bottom:9px}
+.send-steps .sn{width:29px;height:29px;flex:none;border-radius:50%;background:var(--mint);color:var(--green);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:1px}
+.send-steps h4{font-size:16px;margin:0 0 3px;line-height:1.35}
+.send-steps p{font-size:13px;color:var(--muted);line-height:1.55}
+.lab-box{margin-top:11px;padding:13px 14px;border:1px dashed #aeceba;border-radius:14px;background:var(--mint2)}
+.lab-box b{display:block;font-size:14px;margin-bottom:2px}
+.lab-box p{font-size:13px;color:#486353}
+.section-title{font-size:16px;margin:21px 2px 7px;line-height:1.4}
+.complaint-note{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:10px}
+.complaint-form .fld{margin-top:9px}
+.complaint-text{width:100%;min-height:150px;border:1px solid #b9d4c3;border-radius:13px;padding:11px 12px;background:#f8fbf9;font-size:13px;line-height:1.7;resize:vertical;outline:0}
+.copyrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fineline{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:11px}
+.tabbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;z-index:80;display:flex;background:rgba(255,255,255,.97);border-top:1px solid #cdded3;box-shadow:0 -6px 20px rgba(19,65,46,.08);padding-bottom:env(safe-area-inset-bottom)}
+.tabbtn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:58px;border:0;background:none;color:#819487;font-size:11.5px;font-weight:600;padding:5px 0 4px}
+.tabbtn svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.tabbtn.active{color:#1a6347}
+.tabbtn.active svg{stroke-width:2.2}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(8px);background:rgba(18,48,35,.94);color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;z-index:100;opacity:0;pointer-events:none;transition:.18s;max-width:86%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:350px){
+  .hero h1{font-size:40px}.hero{padding:20px 17px}.view{padding-left:12px;padding-right:12px}
+  .stepsline>div span{font-size:11.5px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ============ 首页 ============ -->
+<section class="view" id="view-home">
+  <div class="hero">
+    <div class="hero-top"><span class="hero-kicker">家庭自测记录工具</span><span class="hero-pill">不是检验检测机构</span></div>
+    <h1>菜安测</h1>
+    <p class="tagline">一把菜 · 一张试纸 · 自己先测一测</p>
+    <p class="hero-copy">自己买试纸，按说明书比色。这里帮你把这一次的读数记下来——只做记录，不给检测结论。</p>
+    <div class="stepsline">
+      <div><b>01 选试纸</b><span>两种自测</span></div>
+      <div><b>02 看说明</b><span>照说明书做</span></div>
+      <div><b>03 选色卡</b><span>留一份记录</span></div>
+    </div>
+  </div>
+
+  <div class="home-sec">
+    <div class="sec-head"><h2>选一个自测项目</h2><span>点开就能开始</span></div>
+    <button class="project" type="button" data-project="pesticide">
+      <div class="top"><span class="ptag">酶抑制法 · 速测卡</span><span class="parrow">→</span></div>
+      <h3>农药残留速测卡</h3>
+      <p class="can"><b>能测：</b>有机磷、氨基甲酸酯类农药（酶抑制法）</p>
+      <p class="cannot"><b>测不了：</b>其他农药、细菌、病毒、重金属</p>
+    </button>
+    <button class="project" type="button" data-project="nitrite">
+      <div class="top"><span class="ptag">试纸 · 比色</span><span class="parrow">→</span></div>
+      <h3>亚硝酸盐试纸</h3>
+      <p class="can"><b>能测：</b>剩菜、腌菜、腊味、卤味里的亚硝酸盐</p>
+      <p class="cannot"><b>测不了：</b>细菌、病毒、重金属</p>
+    </button>
+    <p class="fine">本工具只做自测记录，不是检验检测报告。</p>
+  </div>
+
+  <div class="home-note">
+    <b>怎么用：</b>照着试纸说明书操作，把显色后的试纸放在白纸上、光线充足处，对照说明书色卡选最接近的一档。结果只代表这一次、按这张试纸的方法看到的颜色。<br>
+    <b>要结论：</b>送有资质实验室或当地市场监管的“你点我检、你送我检”点确认。
+  </div>
+  <p class="shop-note">试纸请先自行购买；商城正在准备。</p>
+</section>
+
+<!-- ============ 自测 ============ -->
+<section class="view" id="view-test" hidden>
+
+  <!-- 步骤 1：选项目 -->
+  <div id="stage-select">
+    <div class="pagehead">
+      <div class="ep">自测 · 第 1 步</div>
+      <h2>先选你要测的项目</h2>
+      <p>两种试纸，两种不同的用途。选一个，下一步按你手里试纸的说明书来做。</p>
+    </div>
+    <button class="project" type="button" data-project="pesticide">
+      <div class="top"><span class="ptag">酶抑制法 · 速测卡</span><span class="parrow">→</span></div>
+      <h3>农药残留速测卡</h3>
+      <p class="can"><b>能测：</b>有机磷、氨基甲酸酯类农药（酶抑制法）</p>
+      <p class="cannot"><b>测不了：</b>其他农药、细菌、病毒、重金属</p>
+    </button>
+    <button class="project" type="button" data-project="nitrite">
+      <div class="top"><span class="ptag">试纸 · 比色</span><span class="parrow">→</span></div>
+      <h3>亚硝酸盐试纸</h3>
+      <p class="can"><b>能测：</b>剩菜、腌菜、腊味、卤味里的亚硝酸盐</p>
+      <p class="cannot"><b>测不了：</b>细菌、病毒、重金属</p>
+    </button>
+    <p class="fine">以你手里试纸的说明书为准。本工具只做自测记录，不是检验检测报告。</p>
+  </div>
+
+  <!-- 步骤 2：操作提示 -->
+  <div id="stage-tips" class="stepbox" hidden>
+    <button class="backlink" type="button" id="tips-back">← 换一个项目</button>
+    <div class="step-num">自测 · 第 2 步</div>
+    <h3 id="tips-title">操作提示</h3>
+    <p class="sub" id="tips-sub"></p>
+    <div class="callout warn"><b>先看这句：</b>以你手里试纸的说明书为准。不同品牌的操作步骤、等待时间和色卡都可能不一样。</div>
+    <ol class="instr" id="tips-list"></ol>
+    <button class="btn primary full" type="button" id="tips-next">看懂了，去拍照 / 选色卡 →</button>
+  </div>
+
+  <!-- 步骤 3：拍照 / 选色卡 -->
+  <div id="stage-measure" hidden>
+    <div class="stepbox">
+      <button class="backlink" type="button" id="measure-back">← 看操作提示</button>
+      <div class="step-num">自测 · 第 3 步</div>
+      <h3>拍照 / 选色卡</h3>
+      <p class="sub">对照你手里试纸的说明书色卡，选最接近的一档。照片只在本机预览，不上传。</p>
+
+      <form id="m-form" novalidate>
+        <label class="fld" for="m-project"><span class="lab"><span>项目</span><span class="req">必填</span></span>
+          <select id="m-project" name="project" required>
+            <option value="pesticide">农药残留速测卡</option>
+            <option value="nitrite">亚硝酸盐试纸</option>
+          </select>
+        </label>
+        <div class="field-row">
+          <label class="fld" for="m-place"><span class="lab"><span>购买地点</span><span class="req">必填</span></span>
+            <input type="text" id="m-place" name="place" maxlength="60" required placeholder="菜场 / 超市 / 社区团购">
+          </label>
+          <label class="fld" for="m-date"><span class="lab"><span>日期</span><span class="req">必填</span></span>
+            <input type="date" id="m-date" name="date" required>
+          </label>
+        </div>
+        <p class="hint">购买地点可以只写类型（比如「菜场」「超市」）；不用写具体摊位。<span class="req" style="margin-left:4px">必填</span></p>
+        <label class="fld" for="m-brand"><span class="lab"><span>试纸品牌 <span style="font-weight:400;color:var(--muted)">（选填）</span></span></span>
+          <input type="text" id="m-brand" name="brand" maxlength="40" placeholder="没有就填「其他」">
+        </label>
+        <label class="fld" for="m-food"><span class="lab"><span>买了什么 <span style="font-weight:400;color:var(--muted)">（选填）</span></span></span>
+          <input type="text" id="m-food" name="food" maxlength="40" placeholder="例：青菜 / 剩菜 / 腊肉">
+        </label>
+
+        <div class="photo-card">
+          <label class="photo-drop" for="m-photo">
+            <span class="cam" aria-hidden="true">⌁</span>
+            <b>拍照 / 选一张试纸照片</b>
+            <span>显色面朝上，放白纸上，光线充足处拍</span>
+          </label>
+          <input type="file" id="m-photo" accept="image/*" hidden>
+          <div class="photo-preview" id="photo-preview-wrap" hidden>
+            <img id="photo-preview" alt="本机试纸照片预览">
+            <button type="button" class="rm" id="photo-remove">移除</button>
+          </div>
+          <div class="photo-actions">
+            <button type="button" class="btn ghost small" id="btn-auto" disabled>自动读色（试用）</button>
+            <span class="hint" style="margin:0">可拍可不拍；不拍也能直接看色卡选档。</span>
+          </div>
+          <div class="auto-out" id="auto-out" hidden></div>
+          <p class="hint">照片只在这台手机上预览和读色，不会上传，也不会存进你的记录。</p>
+        </div>
+
+        <div class="level-head"><strong>最接近的色卡档位</strong><span>1 最浅 → 5 最深</span></div>
+        <div class="levels" role="group" aria-label="对照说明书色卡选最接近的档位">
+          <button type="button" class="level" data-level="1" aria-pressed="false"><span class="sw" style="background:#f2f0e3"></span><b>1</b><span>最浅</span></button>
+          <button type="button" class="level" data-level="2" aria-pressed="false"><span class="sw" style="background:#dedbbf"></span><b>2</b><span></span></button>
+          <button type="button" class="level" data-level="3" aria-pressed="false"><span class="sw" style="background:#bdb998"></span><b>3</b><span></span></button>
+          <button type="button" class="level" data-level="4" aria-pressed="false"><span class="sw" style="background:#908d71"></span><b>4</b><span></span></button>
+          <button type="button" class="level" data-level="5" aria-pressed="false"><span class="sw" style="background:#605d48"></span><b>5</b><span>最深</span></button>
+        </div>
+        <p class="levels-note">色块只是档位示意，不是任何品牌的真实色卡。不同品牌色卡不一样，请按你手里试纸的说明书色卡来选。档位只记颜色深浅，不等于结果。</p>
+
+        <fieldset class="judgebox" id="judge-box">
+          <legend>按你试纸的说明书：这一档属于</legend>
+          <div class="judges" role="group" aria-label="按你试纸的说明书判读这一档">
+            <button type="button" class="judge" data-judge="green" aria-pressed="false">本次未发现异常</button>
+            <button type="button" class="judge" data-judge="yellow" aria-pressed="false">提示可疑</button>
+            <button type="button" class="judge" data-judge="gray" aria-pressed="false">看不清（无法判读）</button>
+          </div>
+          <p class="judge-note">不同品牌、不同项目的说明书不一样，我们不替你定阈值。请照你手里那张说明书来选；拿不准就选「看不清」。</p>
+        </fieldset>
+
+        <div id="form-error" class="form-error" hidden></div>
+
+        <div class="btnrow">
+          <button class="btn primary" type="submit" id="btn-result">看结果 →</button>
+        </div>
+      </form>
+      <p class="disclaimer">结果只是按你选的档位记下这一次的自测。本结果仅为自测记录，不构成检验检测报告，不具法律效力。</p>
+    </div>
+  </div>
+
+  <!-- 结果 -->
+  <div id="stage-result" hidden>
+    <div class="step-num" style="margin:2px 3px 9px">自测记录 · 已完成</div>
+    <div class="result" id="result-card">
+      <div class="rlabel">本次结果</div>
+      <h2 id="result-title">—</h2>
+      <p id="result-detail"></p>
+      <span class="stamp" id="result-stamp">已存本机线索</span>
+    </div>
+    <dl class="resmeta">
+      <div><dt>项目</dt><dd id="res-project">—</dd></div>
+      <div><dt>色卡档位</dt><dd id="res-level">—</dd></div>
+      <div><dt>判读依据</dt><dd id="res-basis">按你试纸的说明书自选</dd></div>
+      <div><dt>购买地点</dt><dd id="res-place">—</dd></div>
+      <div><dt>日期</dt><dd id="res-date">—</dd></div>
+      <div><dt>试纸品牌</dt><dd id="res-brand">—</dd></div>
+      <div><dt>买了什么</dt><dd id="res-food">—</dd></div>
+    </dl>
+    <p class="legal">本结果仅为自测记录，不构成检验检测报告，不具法律效力。</p>
+    <div class="btnrow">
+      <button class="btn primary small" type="button" id="btn-again">再测一次</button>
+      <button class="btn ghost small" type="button" id="btn-to-send">送检</button>
+      <button class="btn danger small" type="button" id="btn-to-complaint">一键投诉</button>
+    </div>
+    <p class="disclaimer" id="res-auto-note"></p>
+  </div>
+</section>
+
+<!-- ============ 线索 ============ -->
+<section class="view" id="view-leads" hidden>
+  <div class="pagehead">
+    <div class="ep">线索 · 只在本机</div>
+    <h2>我的自测记录</h2>
+    <p>你在这台手机上做过的自测。记录只保存在本机浏览器（localStorage），不上传。</p>
+  </div>
+  <div class="leads-note">全国线索墙 v0.2 上线，要等后端。现在这里只显示你自己的本机记录，没有公开榜单、没有地图。</div>
+  <p class="leads-count" id="leads-count">本机记录：0 条</p>
+  <div id="leads-list"></div>
+  <div class="btnrow"><button class="btn primary" type="button" id="leads-go-test">去自测 →</button></div>
+  <p><button class="danger-link" type="button" id="leads-clear" hidden>清空这台手机上的全部记录</button></p>
+</section>
+
+<!-- ============ 送检 ============ -->
+<section class="view" id="view-send" hidden>
+  <div class="pagehead">
+    <div class="ep">送检</div>
+    <h2>想拿结论，去送检</h2>
+    <p>自己测只是记录。要让有资质的实验室出结果，按这三步来。</p>
+  </div>
+  <ol class="send-steps">
+    <li><span class="sn">1</span><div><h4>留样</h4><p>保留原包装、小票、照片。同一批次的食材也留一点，不要处理掉。</p></div></li>
+    <li><span class="sn">2</span><div><h4>找有资质实验室</h4><p>找有资质的检验检测机构，或问当地市场监管部门的“你点我检、你送我检”活动。</p></div></li>
+    <li><span class="sn">3</span><div><h4>送样</h4><p>带上样本和购买凭证，按实验室的要求送样。送检前可以先电话确认他们是否接收个人样品。</p></div></li>
+  </ol>
+  <div class="lab-box"><b>实验室名单</b><p>正在对接，可留下城市。</p></div>
+  <p class="disclaimer">本页不做实验室推荐，也不代送样。实验室能否受理、怎么收费，以实验室或当地市场监管部门的答复为准。</p>
+  <div class="btnrow">
+    <a class="btn ghost" href="https://www.12315.cn/" target="_blank" rel="noopener">打开全国 12315 平台 →</a>
+  </div>
+  <p class="disclaimer">12315 是全国 12315 平台；也可直接前往当地市场监管部门咨询。</p>
+</section>
+
+<!-- ============ 一键投诉 ============ -->
+<section class="view" id="view-complaint" hidden>
+  <button class="backlink" type="button" id="complaint-back">← 返回结果</button>
+  <div class="pagehead">
+    <div class="ep">一键投诉</div>
+    <h2>写一段可复制的投诉文字</h2>
+    <p class="complaint-note">把经过写清，生成后复制文字，再到全国 12315 平台反映。我们不会替你提交，也看不到你的记录。</p>
+  </div>
+  <div class="stepbox complaint-form">
+    <div class="field-row">
+      <label class="fld" for="c-place"><span class="lab"><span>地点</span></span><input type="text" id="c-place" maxlength="60" placeholder="购买地点"></label>
+      <label class="fld" for="c-date"><span class="lab"><span>时间</span></span><input type="date" id="c-date"></label>
+    </div>
+    <label class="fld" for="c-food"><span class="lab"><span>买了什么</span></span><input type="text" id="c-food" maxlength="60" placeholder="例：青菜"></label>
+    <div class="field-row">
+      <label class="fld" for="c-what"><span class="lab"><span>测的什么</span></span><input type="text" id="c-what" readonly></label>
+      <label class="fld" for="c-result"><span class="lab"><span>结果（自动带入）</span></span><input type="text" id="c-result" readonly></label>
+    </div>
+    <label class="fld" for="c-story"><span class="lab"><span>经过</span></span><textarea id="c-story" rows="3" maxlength="500" placeholder="简单写：怎么买的、怎么测的、还有什么情况（选填）"></textarea></label>
+    <label class="fld" for="c-text"><span class="lab"><span>投诉文字（可复制）</span></span>
+      <textarea id="c-text" class="complaint-text" readonly></textarea>
+    </label>
+    <div class="copyrow">
+      <button class="btn primary small" type="button" id="copy-btn">复制文字</button>
+      <a class="btn ghost small" href="https://www.12315.cn/" target="_blank" rel="noopener">打开 12315 平台 →</a>
+    </div>
+    <p class="fineline">是否受理，由市场监管部门决定。这里生成的只是一段文字，不是投诉已提交。</p>
+  </div>
+</section>
+
+</div>
+
+<nav class="tabbar" aria-label="底部导航">
+  <button class="tabbtn" type="button" data-tab="home" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>首页</span>
+  </button>
+  <button class="tabbtn" type="button" data-tab="test">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 7h2M11 11h2M11 15h2"/></svg><span>自测</span>
+  </button>
+  <button class="tabbtn" type="button" data-tab="leads">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M8 10h8M8 14h8M8 18h5"/></svg><span>线索</span>
+  </button>
+  <button class="tabbtn" type="button" data-tab="send">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg><span>送检</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var LS_KEY = 'caiance_records_v1';
+  var PROJECTS = {
+    pesticide: {
+      name: '农药残留速测卡',
+      kicker: '酶抑制法 · 速测卡',
+      steps: [
+        '取菜叶剪碎取样。',
+        '按说明书加液 / 反应。',
+        '把试纸 / 药片显色的一面朝上，放在白纸上，在光线充足处拍照。',
+        '对照说明书色卡判读。'
+      ],
+      refs: ['#f2f0e3','#dedbbf','#bdb998','#908d71','#605d48']
+    },
+    nitrite: {
+      name: '亚硝酸盐试纸',
+      kicker: '试纸 · 比色',
+      steps: [
+        '取样液。',
+        '浸试纸。',
+        '等待说明书规定的时间。',
+        '放白纸上拍照。',
+        '对照色卡。'
+      ],
+      refs: ['#f2f0e3','#dedbbf','#bdb998','#908d71','#605d48']
+    }
+  };
+  var VERDICTS = {
+    green: {
+      title: '本次未发现异常',
+      tone: 'green',
+      text: '不代表合格，不代表可以放心吃。只说明这一次、按这张试纸的方法，没有看到提示。'
+    },
+    yellow: {
+      title: '提示可疑',
+      tone: 'yellow',
+      text: '建议：先不要生吃；换一张试纸复测；送有资质实验室或当地“你送我检”点确认。'
+    },
+    gray: {
+      title: '无法判读',
+      tone: 'gray',
+      text: '照片看不清。放白纸上、光线充足处重拍。'
+    }
+  };
+
+  function $(sel){ return document.querySelector(sel); }
+  function $all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function pad(n){ return (n<10?'0':'')+n; }
+  function today(){
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+  }
+  function loadRecords(){
+    try { var a = JSON.parse(localStorage.getItem(LS_KEY) || '[]'); return Array.isArray(a) ? a : []; }
+    catch(e){ return []; }
+  }
+  function saveRecords(){
+    try { localStorage.setItem(LS_KEY, JSON.stringify(st.records)); } catch(e){}
+  }
+
+  var st = {
+    tab: 'home',
+    records: loadRecords(),
+    test: { stage: 'select', project: null, level: null, judge: null, verdict: null, record: null, autoLevel: null }
+  };
+
+  var views = ['home','test','leads','send','complaint'];
+
+  function showView(viewId, tab) {
+    views.forEach(function(v){ document.getElementById('view-'+v).hidden = ('view-'+v !== viewId); });
+    $all('.tabbtn').forEach(function(b){
+      var on = !!tab && b.getAttribute('data-tab') === tab;
+      b.classList.toggle('active', on);
+      if (on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+    });
+    st.tab = tab || '';
+    window.scrollTo(0, 0);
+  }
+
+  function setTab(tab) {
+    if (tab === 'test') { showView('view-test','test'); showStage(st.test.stage || 'select'); }
+    else if (tab === 'leads') { showView('view-leads','leads'); renderLeads(); }
+    else if (tab === 'send') { showView('view-send','send'); }
+    else { showView('view-home','home'); }
+  }
+
+  function showStage(stage) {
+    st.test.stage = stage;
+    ['select','tips','measure','result'].forEach(function(k){
+      var el = document.getElementById('stage-'+k); if (el) el.hidden = (k !== stage);
+    });
+    if (stage === 'tips') fillTips();
+    if (stage === 'measure') fillMeasure();
+    if (stage === 'result') fillResult();
+    window.scrollTo(0, 0);
+  }
+
+  function resetMeasure() {
+    // called when a new project starts: clear stamp, photo, level, errors
+    st.test.level = null;
+    st.test.judge = null;
+    st.test.verdict = null;
+    st.test.record = null;
+    st.test.autoLevel = null;
+    $all('.level').forEach(function(b){ b.classList.remove('sel'); b.setAttribute('aria-pressed','false'); });
+    $all('.judge').forEach(function(b){ b.classList.remove('sel'); b.setAttribute('aria-pressed','false'); });
+    var ph = $('#m-photo'); if (ph) ph.value = '';
+    var pv = $('#photo-preview'); if (pv) pv.removeAttribute('src');
+    var pw = $('#photo-preview-wrap'); if (pw) pw.hidden = true;
+    var ao = $('#auto-out'); if (ao) ao.hidden = true;
+    var ba = $('#btn-auto'); if (ba) ba.disabled = true;
+    var err = $('#form-error'); if (err) err.hidden = true;
+  }
+
+  function startProject(key) {
+    st.test.project = key;
+    st.test.stage = 'tips';
+    resetMeasure();
+    // defaults for fields
+    $('#m-place').value = '';
+    $('#m-date').value = today();
+    $('#m-brand').value = '';
+    $('#m-food').value = '';
+    $('#m-project').value = key;
+    showView('view-test','test');
+    showStage('tips');
+  }
+
+  function fillTips() {
+    var p = PROJECTS[st.test.project] || PROJECTS.pesticide;
+    $('#tips-title').textContent = p.name + ' · 操作提示';
+    $('#tips-sub').textContent = '先照你手里试纸的说明书做；下面只是通用的步骤提示。';
+    $('#tips-list').innerHTML = p.steps.map(function(t, i){
+      return '<li><span class="n">' + (i+1) + '</span><span>' + esc(t) + '</span></li>';
+    }).join('');
+  }
+
+  function fillMeasure() {
+    var key = st.test.project || 'pesticide';
+    $('#m-project').value = key;
+    if (!$('#m-date').value) $('#m-date').value = today();
+    if (!$('#m-place').value && st.test.place) $('#m-place').value = st.test.place;
+  }
+
+  function fillResult() {
+    var r = st.test.record;
+    if (!r) return;
+    var v = VERDICTS[r.verdict];
+    var card = $('#result-card');
+    card.className = 'result ' + v.tone;
+    $('#result-title').textContent = v.title;
+    $('#result-detail').textContent = v.text;
+    $('#res-project').textContent = PROJECTS[r.project].name;
+    $('#res-level').textContent = (r.level ? '第 ' + r.level + ' 档' : '未选（无法判读）');
+    $('#res-place').textContent = r.place || '—';
+    $('#res-date').textContent = r.date || '—';
+    $('#res-brand').textContent = r.brand || '—';
+    $('#res-food').textContent = r.food || '—';
+    $('#res-basis').textContent = '你按试纸的说明书自选';
+    $('#res-auto-note').textContent = r.autoLevel ? '自动读色当时给的参考档位：第 ' + r.autoLevel + ' 档（仅参考，未用于本次结果；以你选的色卡和说明书为准）。' : '';
+  }
+
+  function setLevel(n) {
+    st.test.level = n;
+    $all('.level').forEach(function(b){
+      var on = String(b.getAttribute('data-level')) === String(n);
+      b.classList.toggle('sel', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $('#form-error').hidden = true;
+  }
+
+  function setJudge(v) {
+    st.test.judge = v;
+    $all('.judge').forEach(function(b){
+      var on = b.getAttribute('data-judge') === v;
+      b.classList.toggle('sel', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $('#form-error').hidden = true;
+  }
+
+  function getFormFields() {
+    return {
+      project: $('#m-project').value,
+      place: $('#m-place').value.trim(),
+      date: $('#m-date').value,
+      brand: $('#m-brand').value.trim(),
+      food: $('#m-food').value.trim()
+    };
+  }
+
+  function saveAndShow(verdict) {
+    var f = getFormFields();
+    var rec = {
+      id: Date.now(),
+      createdAt: new Date().toISOString(),
+      project: f.project,
+      place: f.place,
+      date: f.date,
+      brand: f.brand,
+      food: f.food,
+      level: st.test.level ? String(st.test.level) : null,
+      verdict: verdict,
+      autoLevel: st.test.autoLevel || null
+    };
+    st.test.project = f.project;
+    st.test.record = rec;
+    st.test.verdict = verdict;
+    st.records.unshift(rec);
+    saveRecords();
+    showStage('result');
+  }
+
+  function validateForm() {
+    var form = $('#m-form');
+    if (!form.reportValidity()) return false;
+    return true;
+  }
+
+  // ===== tabs =====
+  $all('.tabbtn').forEach(function(b){
+    b.addEventListener('click', function(){ setTab(b.getAttribute('data-tab')); });
+  });
+
+  // ===== project selection (home and test-select) =====
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('[data-project]') : null;
+    if (btn) startProject(btn.getAttribute('data-project'));
+  });
+
+  // ===== tips =====
+  $('#tips-back').addEventListener('click', function(){ showStage('select'); });
+  $('#tips-next').addEventListener('click', function(){ showStage('measure'); });
+  $('#measure-back').addEventListener('click', function(){ showStage('tips'); });
+
+  // ===== measure: project/level =====
+  $('#m-project').addEventListener('change', function(){
+    st.test.project = this.value;
+  });
+  $all('.level').forEach(function(b){
+    b.addEventListener('click', function(){ setLevel(b.getAttribute('data-level')); });
+  });
+  $all('.judge').forEach(function(b){
+    b.addEventListener('click', function(){ setJudge(b.getAttribute('data-judge')); });
+  });
+
+  // ===== photo: local only =====
+  $('#m-photo').addEventListener('change', function(){
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      $('#photo-preview').src = reader.result;
+      $('#photo-preview-wrap').hidden = false;
+      $('#btn-auto').disabled = false;
+      $('#auto-out').hidden = true;
+      st.test.autoLevel = null;
+    };
+    reader.readAsDataURL(f);
+  });
+  $('#photo-remove').addEventListener('click', function(){
+    $('#m-photo').value = '';
+    $('#photo-preview').removeAttribute('src');
+    $('#photo-preview-wrap').hidden = true;
+    $('#btn-auto').disabled = true;
+    $('#auto-out').hidden = true;
+    st.test.autoLevel = null;
+  });
+
+  function nearestLevel(r,g,b, refs) {
+    var best = 1, bestD = Infinity;
+    for (var i=0; i<refs.length; i++) {
+      var hex = refs[i].slice(1);
+      var rr = parseInt(hex.slice(0,2),16), gg = parseInt(hex.slice(2,4),16), bb = parseInt(hex.slice(4,6),16);
+      var d = (r-rr)*(r-rr) + (g-gg)*(g-gg) + (b-bb)*(b-bb);
+      if (d < bestD) { bestD = d; best = i+1; }
+    }
+    return best;
+  }
+
+  $('#btn-auto').addEventListener('click', function(){
+    var img = $('#photo-preview');
+    if (!img.getAttribute('src')) { toast('先选一张试纸照片'); return; }
+    function compute(){
+      var w = img.naturalWidth || 1, h = img.naturalHeight || 1;
+      var side = Math.max(1, Math.min(w,h) * 0.36);
+      var c = document.createElement('canvas'); c.width = 72; c.height = 72;
+      var ctx = c.getContext('2d');
+      ctx.drawImage(img, Math.max(0,(w-side)/2), Math.max(0,(h-side)/2), side, side, 0, 0, 72, 72);
+      var d = ctx.getImageData(0,0,72,72).data;
+      var r=0,g=0,b=0,n=d.length/4;
+      for (var i=0;i<d.length;i+=4){ r+=d[i]; g+=d[i+1]; b+=d[i+2]; }
+      r=Math.round(r/n); g=Math.round(g/n); b=Math.round(b/n);
+      var p = PROJECTS[$('#m-project').value] || PROJECTS.pesticide;
+      var lv = nearestLevel(r,g,b,p.refs);
+      st.test.autoLevel = lv;
+      var out = $('#auto-out');
+      out.innerHTML = '<b>参考档位：第 ' + lv + ' 档（仅参考）</b><br>光线会影响读色，以你手里试纸的说明书色卡为准。';
+      out.hidden = false;
+    }
+    if (img.complete && img.naturalWidth) compute();
+    else if (img.decode) img.decode().then(compute).catch(function(){ toast('照片还没准备好，稍后再试'); });
+    else compute();
+  });
+
+  // ===== submit：档位只记深浅，结果由用户照试纸说明书自选 =====
+  $('#m-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!validateForm()) return;
+    var er = $('#form-error');
+    if (!st.test.judge) {
+      er.textContent = '请按你试纸的说明书选：这一档属于 本次未发现异常 / 提示可疑 / 看不清。';
+      er.hidden = false;
+      return;
+    }
+    if (st.test.judge !== 'gray' && !st.test.level) {
+      er.textContent = '请先选最接近的色卡档位；如果看不清，就选「看不清（无法判读）」。';
+      er.hidden = false;
+      return;
+    }
+    if (st.test.judge === 'gray') {
+      st.test.level = null;
+      $all('.level').forEach(function(b){ b.classList.remove('sel'); b.setAttribute('aria-pressed','false'); });
+    }
+    saveAndShow(st.test.judge);
+  });
+
+  // ===== result buttons =====
+  $('#btn-again').addEventListener('click', function(){
+    // same project; keep place/date/brand/food; clear photo & level
+    resetMeasure();
+    if ($('#m-project').value) st.test.project = $('#m-project').value;
+    showStage('tips');
+  });
+  $('#btn-to-send').addEventListener('click', function(){ setTab('send'); });
+
+  function openComplaint(rec) {
+    var r = rec || st.test.record || st.records[0];
+    if (!r) { toast('先做一次自测，再到投诉页生成文字'); return; }
+    $('#c-place').value = r.place || '';
+    $('#c-date').value = r.date || today();
+    $('#c-food').value = r.food || '';
+    $('#c-what').value = PROJECTS[r.project].name;
+    $('#c-result').value = VERDICTS[r.verdict].title;
+    $('#c-story').value = '';
+    updateComplaint();
+    showView('view-complaint','');
+  }
+
+  $('#btn-to-complaint').addEventListener('click', function(){ openComplaint(st.test.record); });
+
+  function updateComplaint() {
+    var date = $('#c-date').value || 'YYYY-MM-DD';
+    var place = $('#c-place').value.trim() || '【地点】';
+    var food = $('#c-food').value.trim() || '【食品】';
+    var what = $('#c-what').value || '【试纸名】';
+    var result = $('#c-result').value || '【结果】';
+    var story = $('#c-story').value.trim();
+    var text = '本人于 ' + date + ' 在' + place + '购买' + food + '，用' + what + '自测，结果为' + result + '。特向平台反映，请依法核查。可提供照片。';
+    if (story) text += '\n经过：' + story;
+    $('#c-text').value = text;
+  }
+  ['c-place','c-date','c-food','c-story'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('input', updateComplaint);
+  });
+
+  $('#copy-btn').addEventListener('click', function(){
+    var ta = $('#c-text');
+    var text = ta.value;
+    function fallback(){
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      try { var ok = document.execCommand('copy'); toast(ok ? '已复制，可到 12315 平台粘贴' : '请长按上面的文字复制'); }
+      catch(e){ toast('请长按上面的文字复制'); }
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function(){ toast('已复制，可到 12315 平台粘贴'); }).catch(fallback);
+    } else { fallback(); }
+  });
+
+  $('#complaint-back').addEventListener('click', function(){
+    showView('view-test','test'); showStage(st.test.stage || 'result');
+  });
+
+  // ===== leads =====
+  function renderLeads() {
+    var list = $('#leads-list');
+    var count = $('#leads-count');
+    count.textContent = '本机记录：' + st.records.length + ' 条';
+    $('#leads-clear').hidden = st.records.length === 0;
+    if (!st.records.length) {
+      list.innerHTML = '<div class="empty"><b>还没有自测记录</b>做一次自测，记录就会出现在这里。</div>';
+      return;
+    }
+    list.innerHTML = st.records.map(function(r, i){
+      var v = VERDICTS[r.verdict] || {};
+      return '<div class="lead-card">' +
+        '<div class="lead-top"><time>' + esc(r.date || '') + '</time><span class="lead-result ' + (v.tone||'gray') + '">' + esc(v.title||'') + '</span></div>' +
+        '<div class="lead-main">' + esc((PROJECTS[r.project]||{}).name || r.project) + (r.place ? ' · ' + esc(r.place) : '') + '</div>' +
+        '<div class="lead-sub">' + (r.level ? '色卡第 '+esc(r.level)+' 档' : '未选色卡档位') + (r.brand ? ' · 试纸品牌 '+esc(r.brand) : '') + (r.food ? ' · '+esc(r.food) : '') + '</div>' +
+        '<div class="lead-actions"><button type="button" data-lead-complaint="' + i + '">用这条生成投诉文字</button></div>' +
+        '</div>';
+    }).join('');
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-lead-complaint]') : null;
+    if (b) { var i = +b.getAttribute('data-lead-complaint'); openComplaint(st.records[i]); }
+  });
+  $('#leads-clear').addEventListener('click', function(){
+    if (!window.confirm('清空这台手机上的全部自测记录？清空后无法恢复。')) return;
+    st.records = []; saveRecords(); renderLeads();
+  });
+  $('#leads-go-test').addEventListener('click', function(){ setTab('test'); });
+
+  // ===== toast =====
+  var toastTimer;
+  window.toast = function(msg){
+    var el = $('#toast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2200);
+  };
+  function toast(msg){ window.toast(msg); }
+
+  // init date = today
+  $('#m-date').value = today();
+  renderLeads();
+  showView('view-home','home');
+})();
+</script>
+</body>
+</html>
